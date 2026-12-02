@@ -12,6 +12,10 @@ node server.js
 
 Sajt se otvara na [http://127.0.0.1:3000/](http://127.0.0.1:3000/).
 
+## Demo na GitHub Pages
+
+Statički demo je u korenskom `index.html` i koristi slike, fontove i animacije iz `public/`. Na GitHubu je izvor objave grana `main`, folder `/(root)`. Demo prikazuje izgled sajta, usluge, kontakt i mapu. Zakazivanje i vlasnička prijava koriste lokalni Node.js server.
+
 ## Pregled rezervacija
 
 Na Windowsu dvaput klikni na `Raspored termina.cmd` u folderu projekta. Prečica otvara [stranicu za vlasnika](http://127.0.0.1:3000/vlasnik), gde se prijavljuješ korisničkim imenom i lozinkom. Ako lokalni server miruje, prečica ga pokreće. Koristi instalirani Node.js ili Node.js iz Codex okruženja.

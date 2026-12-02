@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Demo sajta frizerskog salona Gerga Cuts. Pogledaj usluge, lokaciju i kontakt.">
+  <title>Gerga Cuts — Demo sajta</title>
+  <link rel="icon" href="./public/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./public/fonts/barlow-condensed-900.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./public/styles.css">
+  <script src="./public/site.js" defer></script>
+</head>
+<body id="vrh">
+  <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#vrh" aria-label="Gerga Cuts, početak">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 3h24v24H3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m8 22 10-14h4L12 22zm-1-7 5-7h3l-5 7z" fill="currentColor"/></svg>
+        <span>GERGA CUTS</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Otvori meni" aria-controls="glavni-meni" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+      <nav class="main-nav" id="glavni-meni" aria-label="Glavni meni">
+        <a href="#studio">Salon</a>
+        <a href="#usluge">Usluge</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a class="button button--nav" href="#lokacija">
+        Lokacija
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="sadrzaj">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-stop" tabindex="-1"></div>
+      <div class="hero-stage">
+        <div class="hero-media" aria-hidden="true">
+          <img class="hero-shot hero-shot--portrait" src="./public/images/hero.webp" alt="" fetchpriority="high" decoding="async">
+          <img class="hero-shot hero-shot--studio" src="./public/images/studio.webp" alt="" decoding="async">
+        </div>
+        <div class="shell hero-layout">
+          <h1 class="hero-name" id="hero-title"><span class="hero-line">GERGA</span> <span class="hero-line hero-line--outline">CUTS</span></h1>
+          <div class="hero-pole" aria-hidden="true"><span>💈</span></div>
+          <a class="hero-scroll" href="#studio">
+            O salonu
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
+          </a>
+          <section class="hero-info" id="studio" aria-labelledby="studio-title">
+            <p class="eyebrow"><span class="keyline"></span>Frizerski salon</p>
+            <h2 class="section-title" id="studio-title">Rez po<br>tvom stilu.</h2>
+            <p class="hero-text">Klasično šišanje, fade i oblikovanje brade. Ponesi referencu ili nam reci kakav izgled želiš.</p>
+            <div class="hero-actions">
+              <a class="button button--light" href="#lokacija">
+                Pronađi salon
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+              </a>
+              <a class="text-link" href="#usluge">Pogledaj usluge <span aria-hidden="true">↓</span></a>
+            </div>
+          </section>
+          <div class="hero-frame" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="usluge" aria-labelledby="services-title">
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="keyline"></span>Cenovnik</p>
+            <h2 class="section-title" id="services-title">Usluge.</h2>
+          </div>
+          <p>Demo prikaz sajta Gerga Cuts.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service" data-reveal style="--reveal-delay: 0ms">
+            <svg class="service-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 28 13-13-7-7L8 21a5 5 0 0 0 7 7ZM22 21l-7-7m12 0 3-3-6-6-3 3m4-2 2-2m0 4 2-2m0 4 2-2M8 28l-3 3"/></svg>
+            <h3>Fade šišanje</h3>
+            <p>Postepen prelaz od kratkih strana do duže kose na vrhu.</p>
+            <div class="service-link">
+              <span><strong>1.500 RSD</strong><span class="service-divider"></span><span data-service-duration>30 min</span></span>
+            </div>
+          </article>
+          <article class="service" data-reveal style="--reveal-delay: 85ms">
+            <svg class="service-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="11" r="4"/><circle cx="9" cy="25" r="4"/><path d="m12 13 17 13M12 23 29 10M19 18l2 1.6"/></svg>
+            <h3>Klasično šišanje</h3>
+            <p>Šišanje makazama i oblikovanje prema dužini koju želiš.</p>
+            <div class="service-link">
+              <span><strong>1.800 RSD</strong><span class="service-divider"></span><span data-service-duration>40 min</span></span>
+            </div>
+          </article>
+          <article class="service" data-reveal style="--reveal-delay: 170ms">
+            <svg class="service-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 23 7 7c2 2 4 1 5-1 1-1 0-3-1-4l-8-8m3 3L28 8l-3-3c-1-1-2-1-3 0L10 16a5 5 0 0 0-1 7m7-8 7-7"/></svg>
+            <h3>Šišanje i brada</h3>
+            <p>Šišanje uz skraćivanje i oblikovanje brade.</p>
+            <div class="service-link">
+              <span><strong>2.300 RSD</strong><span class="service-divider"></span><span data-service-duration>50 min</span></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="kontakt">
+    <div class="shell footer-contact">
+      <section class="footer-details" aria-labelledby="footer-heading">
+        <h2 class="section-title" id="footer-heading">Kontakt.</h2>
+        <address>
+          <a class="footer-detail" href="https://www.google.com/maps/dir/?api=1&amp;destination=Veljka%20Vlahovi%C4%87a%2012%2C%20Pan%C4%8Devo%2C%20Srbija" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Veljka Vlahovića 12<br><small>Strelište, Pančevo</small></span>
+          </a>
+          <a class="footer-detail" href="tel:+38163378909">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 2.5 4.5-2 2a13 13 0 0 0 6 6l2-2L20 17v2a1 1 0 0 1-1 1C10.7 20 4 13.3 4 5a1 1 0 0 1 1-1Z"/></svg>
+            <span>+381 63 378 909</span>
+          </a>
+          <a class="footer-detail" href="mailto:gerga.cuts@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="1"/><path d="m3 6 9 7 9-7"/></svg>
+            <span>gerga.cuts@gmail.com</span>
+          </a>
+        </address>
+        <a class="button footer-instagram" href="https://www.instagram.com/gerga.cuts/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="4"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01" stroke-linecap="round" stroke-width="2.5"/></svg>
+          Instagram <span class="footer-instagram-handle">@gerga.cuts</span>
+        </a>
+      </section>
+      <div class="footer-map" id="lokacija">
+        <iframe src="https://maps.google.com/maps?q=Veljka%20Vlahovi%C4%87a%2012%2C%20Pan%C4%8Devo%2C%20Srbija&amp;z=16&amp;output=embed" title="Mapa Gerga Cuts salona u Pančevu" width="640" height="320" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Veljka%20Vlahovi%C4%87a%2012%2C%20Pan%C4%8Devo%2C%20Srbija" target="_blank" rel="noopener noreferrer" class="footer-map-link">
+          Otvori rutu u Google mapama
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="shell footer-inner">
+      <a class="wordmark" href="#vrh" aria-label="Gerga Cuts, vrh stranice">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 3h24v24H3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m8 22 10-14h4L12 22zm-1-7 5-7h3l-5 7z" fill="currentColor"/></svg>
+        <span>GERGA CUTS</span>
+      </a>
+      <nav aria-label="Linkovi u podnožju">
+        <a href="#usluge">Usluge</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a class="footer-top" href="#vrh">Nazad na vrh <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
