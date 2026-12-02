@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="gerga-cuts-page" content="owner">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Raspored termina — Gerga Cuts</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/owner.css">
+  <script src="/owner.js" defer></script>
+</head>
+<body class="owner-page">
+  <a class="skip-link" href="#owner-main">Preskoči na sadržaj</a>
+  <header class="owner-header">
+    <div class="shell owner-shell owner-header-inner">
+      <a class="wordmark" href="/" aria-label="Gerga Cuts, početna stranica">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 3h24v24H3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m8 22 10-14h4L12 22zm-1-7 5-7h3l-5 7z" fill="currentColor"/></svg>
+        <span>GERGA CUTS</span>
+      </a>
+      <button class="owner-button owner-logout" id="owner-logout" type="button" hidden>
+        Odjava
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17v3H4V4h6v3m2 5h8m-3-3 3 3-3 3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell owner-shell owner-main" id="owner-main" tabindex="-1">
+    <section class="owner-entry" id="owner-entry" aria-labelledby="owner-entry-heading">
+      <svg class="owner-entry-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+      <h1 id="owner-entry-heading" tabindex="-1">Prijava vlasnika</h1>
+      <form class="owner-login" id="owner-login" method="post" action="/api/owner/session">
+        <fieldset id="owner-login-fields" disabled>
+          <legend class="owner-visually-hidden">Podaci za prijavu</legend>
+          <div class="owner-setting">
+            <label for="owner-username">Korisničko ime</label>
+            <input id="owner-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" required>
+          </div>
+          <div class="owner-setting">
+            <label for="owner-password">Lozinka</label>
+            <input id="owner-password" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="128" required>
+          </div>
+          <button class="owner-button owner-button--dark" id="owner-login-submit" type="submit">Prijavi se</button>
+        </fieldset>
+      </form>
+      <p class="owner-entry-note" id="owner-entry-note" role="status"></p>
+      <button class="owner-button owner-button--dark" id="owner-entry-retry" type="button" hidden>Pokušaj ponovo</button>
+    </section>
+
+    <section id="owner-schedule" aria-labelledby="owner-schedule-heading" hidden>
+      <div class="owner-title-row">
+        <div>
+          <p class="eyebrow"><span class="keyline" aria-hidden="true"></span>Vlasnički panel</p>
+          <h1 class="owner-title" id="owner-schedule-heading" tabindex="-1">Raspored termina</h1>
+        </div>
+        <button class="owner-button owner-button--dark" id="owner-refresh" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6m2-13v7h-7"/></svg>
+          Osveži
+        </button>
+      </div>
+
+      <details class="owner-settings" id="owner-settings">
+        <summary>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4m10-4v4M3 10h18m-12 5h6"/></svg>
+          Radno vreme i trajanje termina
+          <svg class="owner-settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="owner-settings-content">
+          <p class="owner-settings-help">Izmene važe za nova zakazivanja. Već zakazane termine možeš pojedinačno da otkažeš.</p>
+          <div class="owner-settings-grid">
+            <form id="owner-default-form" class="owner-settings-form">
+              <fieldset id="owner-default-fields" disabled>
+                <legend>Podrazumevano trajanje</legend>
+                <div class="owner-setting">
+                  <label for="owner-default-duration">Trajanje novih termina</label>
+                  <select id="owner-default-duration">
+                    <option value="">Po usluzi</option>
+                    <option value="15">15 min</option>
+                    <option value="30">30 min</option>
+                    <option value="45">45 min</option>
+                    <option value="60">60 min</option>
+                  </select>
+                </div>
+                <div class="owner-settings-actions">
+                  <button class="owner-button owner-button--dark" type="submit">Sačuvaj trajanje</button>
+                </div>
+              </fieldset>
+              <p class="owner-action-note" id="owner-default-note" role="status"></p>
+            </form>
+
+            <form id="owner-day-form" class="owner-settings-form">
+              <fieldset id="owner-day-fields" disabled>
+                <legend>Radno vreme po datumu</legend>
+                <div class="owner-setting">
+                  <label for="owner-settings-date">Datum</label>
+                  <input id="owner-settings-date" type="date" required>
+                </div>
+                <fieldset id="owner-day-options" disabled>
+                  <legend class="owner-visually-hidden">Podešavanja za izabrani datum</legend>
+                  <label class="owner-closed-day">
+                    <input id="owner-closed-day" type="checkbox">
+                    Salon je zatvoren tog dana
+                  </label>
+                  <div id="owner-custom-hours" class="owner-custom-hours">
+                    <div class="owner-setting">
+                      <label for="owner-opens">Otvaranje</label>
+                      <input id="owner-opens" type="time" required>
+                    </div>
+                    <div class="owner-setting">
+                      <label for="owner-closes">Zatvaranje</label>
+                      <input id="owner-closes" type="time" required>
+                    </div>
+                    <div class="owner-setting owner-day-duration">
+                      <label for="owner-day-duration">Trajanje termina tog dana</label>
+                      <select id="owner-day-duration">
+                        <option value="">Podrazumevano trajanje</option>
+                        <option value="15">15 min</option>
+                        <option value="30">30 min</option>
+                        <option value="45">45 min</option>
+                        <option value="60">60 min</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="owner-settings-actions">
+                    <button class="owner-button owner-button--dark" type="submit">Sačuvaj datum</button>
+                    <button class="owner-button owner-button--quiet" id="owner-reset-day" type="button" hidden>Vrati redovno radno vreme</button>
+                  </div>
+                </fieldset>
+              </fieldset>
+              <p class="owner-action-note" id="owner-day-note" role="status"></p>
+              <button class="owner-button owner-button--quiet" id="owner-settings-retry" type="button" hidden>Pokušaj ponovo</button>
+            </form>
+          </div>
+        </div>
+      </details>
+
+      <div class="owner-toolbar">
+        <fieldset class="owner-views">
+          <legend>Prikaži termine</legend>
+          <div class="owner-options">
+            <label><input type="radio" name="owner-view" value="today"><span>Danas</span></label>
+            <label><input type="radio" name="owner-view" value="upcoming" checked><span>Predstojeći</span></label>
+            <label><input type="radio" name="owner-view" value="date"><span>Po datumu</span></label>
+          </div>
+        </fieldset>
+        <div class="owner-date-wrap" id="owner-date-wrap" hidden>
+          <label for="owner-date">Datum</label>
+          <input id="owner-date" type="date">
+        </div>
+      </div>
+
+      <p class="owner-action-note owner-cancel-note" id="owner-cancel-note" role="status"></p>
+      <p class="owner-result-note" id="owner-result-note" role="status"></p>
+      <div id="owner-days"></div>
+      <div class="owner-state" id="owner-state" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4m10-4v4M3 10h18m-12 5h6"/></svg>
+        <h2 id="owner-state-title"></h2>
+        <p id="owner-state-text"></p>
+        <button class="owner-button owner-button--dark" id="owner-retry" type="button" hidden>Pokušaj ponovo</button>
+      </div>
+    </section>
+    <noscript>Uključi JavaScript u pregledaču da bi se učitali zakazani termini.</noscript>
+  </main>
+
+  <template id="owner-booking-template">
+    <li class="owner-booking">
+      <div class="owner-time"><time class="owner-start"></time><span class="owner-end"></span></div>
+      <div class="owner-service"></div>
+      <div class="owner-contact"><strong class="owner-person"></strong><span class="owner-phone"></span></div>
+      <div class="owner-reference"><span>Br. rezervacije</span><strong></strong></div>
+      <button class="owner-button owner-button--quiet owner-cancel" type="button">Otkaži termin</button>
+    </li>
+  </template>
+
+  <dialog class="owner-dialog" id="owner-cancel-dialog" aria-labelledby="owner-cancel-heading" aria-describedby="owner-cancel-details">
+    <h2 id="owner-cancel-heading">Otkaži termin?</h2>
+    <p id="owner-cancel-details"></p>
+    <p class="owner-settings-help">Klijenta o otkazivanju obavesti direktno.</p>
+    <p class="owner-action-note" id="owner-cancel-error" role="status"></p>
+    <div class="owner-settings-actions">
+      <button class="owner-button owner-button--quiet" id="owner-keep-booking" type="button" autofocus>Zadrži termin</button>
+      <button class="owner-button owner-button--dark" id="owner-confirm-cancel" type="button">Potvrdi otkazivanje</button>
+    </div>
+  </dialog>
+</body>
+</html>
