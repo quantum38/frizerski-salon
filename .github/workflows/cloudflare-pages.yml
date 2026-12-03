@@ -1,0 +1,52 @@
+name: Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gerga-cuts-cloudflare-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the SHA-256 commit
+        shell: bash
+        run: |
+          git init --object-format=sha256 .
+          git fetch --depth=1 --no-tags "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+      - name: Stage the static demo
+        shell: bash
+        run: |
+          pages_dir=$(mktemp -d "$RUNNER_TEMP/gerga-pages.XXXXXX")
+          mkdir -p "$pages_dir/public"
+          cp index.html "$pages_dir/"
+          cp public/site.js public/styles.css public/favicon.svg "$pages_dir/public/"
+          cp -R public/fonts public/images "$pages_dir/public/"
+          printf 'PAGES_DIR=%s\n' "$pages_dir" >> "$GITHUB_ENV"
+
+      - name: Deploy to Cloudflare Pages
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo "::error::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in the repository Actions secrets."
+            exit 1
+          fi
+          cd "$PAGES_DIR"
+          npm exec --yes --package=wrangler@4 -- wrangler pages deploy . \
+            --project-name=frizerski-salon --branch=main
+
